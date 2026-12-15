@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MD to Word — Demo</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.js"></script>
+  <style>
+    :root { --bg: #0f172a; --panel: #1e293b; --border: #334155; --text: #f8fafc; --accent: #3b82f6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--border); background: var(--panel); }
+    header h1 { font-size: 1.1rem; font-weight: 600; }
+    .actions { display: flex; gap: 10px; }
+    button { background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 500; }
+    button.secondary { background: #475569; }
+    button:hover { opacity: 0.9; }
+    main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); overflow: hidden; }
+    textarea { width: 100%; height: 100%; background: var(--bg); color: var(--text); border: none; padding: 20px; font-family: ui-monospace, monospace; font-size: 14px; resize: none; outline: none; line-height: 1.6; }
+    #preview { background: #ffffff; color: #111827; padding: 24px 32px; overflow-y: auto; line-height: 1.6; }
+    #preview h1, #preview h2, #preview h3 { margin: 16px 0 8px; }
+    #preview p, #preview ul, #preview ol { margin-bottom: 12px; }
+    #preview ul, #preview ol { padding-left: 24px; }
+    #preview table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    #preview th, #preview td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    #preview code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; }
+    #preview pre { background: #f1f5f9; padding: 12px; border-radius: 6px; overflow-x: auto; margin-bottom: 12px; }
+    @media (max-width: 768px) { main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MD to Word</h1>
+    <div class="actions">
+      <button class="secondary" onclick="clearEditor()">Limpiar</button>
+      <button onclick="downloadDocx()">Descargar .docx</button>
+    </div>
+  </header>
+  <main>
+    <textarea id="editor" placeholder="Escribe o pega tu Markdown aquí..."></textarea>
+    <div id="preview"></div>
+  </main>
+
+  <script>
+    const editor = document.getElementById('editor');
+    const preview = document.getElementById('preview');
+
+    const sample = `# Documento de ejemplo\n\nEscribe **Markdown** a la izquierda y descárgalo como **Word (.docx)**.\n\n## Características\n- Encabezados, listas y negritas\n- Tablas y bloques de código\n- 100% en tu navegador\n\n| Herramienta | Estado |\n| --- | --- |\n| Marked | Activo |\n| html-docx-js | Activo |\n`;
+
+    function render() {
+      preview.innerHTML = marked.parse(editor.value);
+    }
+
+    function clearEditor() {
+      editor.value = '';
+      render();
+    }
+
+    function downloadDocx() {
+      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+        body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #999; padding: 6px; }
+      </style></head><body>${preview.innerHTML}</body></html>`;
+
+      const converted = htmlDocx.asBlob(html);
+      const url = URL.createObjectURL(converted);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'documento.docx';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    editor.addEventListener('input', render);
+    editor.value = sample;
+    render();
+  </script>
+</body>
+</html>
