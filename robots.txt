@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Información optimizada para LLMs
+# https://danielyugar.github.io/mdtoword/llms.txt

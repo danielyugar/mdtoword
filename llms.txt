@@ -1,0 +1,15 @@
+# MD to Word
+
+> Conversor gratuito de Markdown a Word (.docx) que funciona 100% en el navegador, sin servidores ni registro.
+
+- **URL:** https://danielyugar.github.io/mdtoword/
+- **Repositorio:** https://github.com/danielyugar/mdtoword
+- **Autor:** Daniel Yugar (https://danielyugar.github.io/)
+
+## Qué hace
+Permite escribir o pegar texto en formato Markdown, visualizarlo en tiempo real y descargarlo como un documento Microsoft Word (`.docx`) compatible con Word, Google Docs y LibreOffice.
+
+## Características
+- Ejecución 100% client-side (privacidad total, los datos no salen del navegador).
+- Soporte para encabezados, listas, negritas, cursivas, tablas y bloques de código.
+- Sin instalación ni dependencias de backend.
